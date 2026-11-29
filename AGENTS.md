@@ -16,6 +16,16 @@ Verify with the sync check in [Checks before committing](#5-checks-before-commit
 
 ---
 
+## Working rules
+
+These are the owner's standing instructions, recorded so a future agent does not repeat the failures that produced them.
+
+1.  Every fact that appears in more than one section must agree across all of them. Sections may carry different amounts of detail, but never conflicting detail. This covers wording, titles, roles, dates and numbers; when one changes, check the others.
+2.  A removal means removal from everywhere it appears: prose inside cards, sub-lines, structured data, `llms.txt` and meta tags, not only the place it was first mentioned. If removing it would leave a section looking wrong, ask the owner which single place should keep it. When it is genuinely ambiguous, ask rather than guess.
+3.  Never stop mid-task. Once an instruction is given, run through the edit, the build, the checks and the commit without waiting to be prompted again. Do not narrate the plan in place of the action; the confirmation comes after the work, not before it.
+4.  Verify by rendering. Claims about a page, a link, a colour or a measurement come from the live page, never from reading the source file.
+5.  Do not edit a file that contains a different task than the one you were asked to do. If you discover a problem while reading, finish the original instruction first and raise the new problem afterwards.
+
 ## 1. If you change X, also update Y
 
 ### A publication (`_publications/YYYY-MM-DD-slug.md`)
