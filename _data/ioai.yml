@@ -16,8 +16,8 @@ cards:
       - {label: "IOAI2 Committee", icon: "users", url: "https://ioai-official.org/about/academic-bodies/ioai%C2%B2-ai-models-track-committee/"}
       - {label: "IOAI 2027 Overview", icon: "globe", url: "https://ioai-official.org/2027-singapore/"}
       - {label: "AI Models Track", icon: "article", url: "https://ioai-official.org/ai-models-track/"}
-    image: "talks/ioai-2027-committee.jpg"
-    image_alt: "Cover of the IOAI2 inaugural edition review: Autonomous AI Meets the International Olympiad in AI Challenge, 15 AI systems and 6 tasks, by Abhishek Divekar, IOAI2: AI Models Track Chair, and Elena Marinova, IOAI co-founder and Chair of the Board"
+    image: "ioai-2027-logo.png"
+    image_alt: "IOAI Singapore 2027 logo: a Merlion and the letters IOAI"
   - slug: "ioai-2026"
     kicker: "IOAI 2026 · Astana, Kazakhstan"
     title: "Chair of IOAI²: AI Models Track; member of IOAI 2026 Scientific Committee"
