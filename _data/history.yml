@@ -15,8 +15,9 @@
 - group: "Academic service"
   rows:
     - when: "Nov 2026 to now"
-      title: "Member, International Scientific Committee (IOAI 2027, upcoming)"
+      title: "Chair of the IOAI2: AI Models Track Committee"
       org: "International Olympiad in Artificial Intelligence"
+      sub: "Elected Chair by unanimous vote from the other members of the committee on 17 November 2026. Also: member of the International Scientific Committee for IOAI 2027 (upcoming)."
     - when: "Dec 2025 to Sep 2026"
       title: "Chair of IOAI²: AI Models Track; member of IOAI 2026 Scientific Committee"
       org: "International Olympiad in Artificial Intelligence"

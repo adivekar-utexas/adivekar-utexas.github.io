@@ -5,6 +5,19 @@
 #   image_right: x.jpg a small image on the right, above the buttons
 intro: "The [International Olympiad in Artificial Intelligence (IOAI) [[ARROW]]](https://ioai-official.org/) is an annual science olympiad for high-school students. Its third edition, IOAI 2026 in Astana, Kazakhstan, had 108 countries and territories represented, and was the first to include an AI Models Track."
 cards:
+  - slug: "ioai-2027"
+    kicker: "IOAI 2027 · Singapore"
+    title: "Chair of the IOAI2: AI Models Track Committee"
+    expand: false
+    text:
+      - "On 17 November 2026 I was elected Chair of the IOAI2: AI Models Track Committee, by unanimous vote from the other members of the committee."
+      - "The committee adapts official ISC problems for AI agents, establishes the track's rules, and oversees its delivery, engaging laboratories and research teams to support participation. I am also a member of the International Scientific Committee for IOAI 2027."
+    links:
+      - {label: "IOAI2 Committee", icon: "users", url: "https://ioai-official.org/about/academic-bodies/ioai%C2%B2-ai-models-track-committee/"}
+      - {label: "IOAI 2027 Overview", icon: "globe", url: "https://ioai-official.org/2027-singapore/"}
+      - {label: "AI Models Track", icon: "article", url: "https://ioai-official.org/ai-models-track/"}
+    image: "talks/ioai-2027-committee.jpg"
+    image_alt: "Cover of the IOAI2 inaugural edition review: Autonomous AI Meets the International Olympiad in AI Challenge, 15 AI systems and 6 tasks, by Abhishek Divekar, IOAI2: AI Models Track Chair, and Elena Marinova, IOAI co-founder and Chair of the Board"
   - slug: "ioai-2026"
     kicker: "IOAI 2026 · Astana, Kazakhstan"
     title: "Chair of IOAI²: AI Models Track; member of IOAI 2026 Scientific Committee"
