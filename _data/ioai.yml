@@ -7,13 +7,13 @@ intro: "The [International Olympiad in Artificial Intelligence (IOAI) [[ARROW]]]
 cards:
   - slug: "ioai-2027"
     kicker: "IOAI 2027 · Singapore"
-    title: "Chair of the IOAI2: AI Models Track Committee"
+    title: "Chair of the IOAI²: AI Models Track Committee"
     expand: false
     text:
-      - "I was elected Chair of the IOAI2: AI Models Track Committee by unanimous vote from the other members of the committee."
+      - "I was elected Chair of the IOAI²: AI Models Track Committee by unanimous vote from the other members of the committee."
       - "The committee adapts official ISC problems for AI agents, establishes the track's rules, and oversees its delivery, engaging laboratories and research teams to support participation. I am also a member of the International Scientific Committee for IOAI 2027."
     links:
-      - {label: "IOAI2 Committee", icon: "users", url: "https://ioai-official.org/about/academic-bodies/ioai%C2%B2-ai-models-track-committee/"}
+      - {label: "IOAI² Committee", icon: "users", url: "https://ioai-official.org/about/academic-bodies/ioai%C2%B2-ai-models-track-committee/"}
       - {label: "IOAI 2027 Overview", icon: "globe", url: "https://ioai-official.org/2027-singapore/"}
       - {label: "AI Models Track", icon: "article", url: "https://ioai-official.org/ai-models-track/"}
     image: "ioai-2027-logo.png"
