@@ -24,6 +24,7 @@
     <ul class="prow__links" aria-label="Links">
       {% if has_more %}<li><button type="button" class="ilink ilink--abstract" data-expand="{{ pub.urlslug }}" title="Show the abstract">{% include icons/abstract.svg %}<span>Abstract</span></button></li>{% endif %}
       {% if pub.paperurl contains "http" %}<li><a class="ilink" href="{{ pub.paperurl }}">{% include icons/paper.svg %}<span>Paper</span></a></li>{% endif %}
+      {% if pub.videourl %}<li><a class="ilink" href="{{ pub.videourl }}">{% include icons/play.svg %}<span>Video</span></a></li>{% endif %}
       {% if pub.codeurl %}<li><a class="ilink" href="{{ pub.codeurl }}">{% include icons/code.svg %}<span>Code</span></a></li>{% endif %}
       {% if pub.projecturl %}<li><a class="ilink" href="{{ pub.projecturl }}">{% include icons/globe.svg %}<span>Project</span></a></li>{% endif %}
       {% if pub.bibtex %}<li><button type="button" class="ilink ilink--copy" data-bibtex-target="{{ pub.urlslug }}-bibtex" title="Copy the BibTeX entry">{% include icons/bibtex.svg %}<span>BibTeX</span></button></li>{% endif %}

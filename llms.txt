@@ -38,6 +38,7 @@ Site map: [Home]({{ u }}/) · [Writing]({{ u }}/writing/) · [Speaking]({{ u }}/
 {% if p.contribution %}- Role: {{ p.contribution }}
 {% endif %}{% if p.paperurl contains "http" %}- Paper: {{ p.paperurl }}
 {% endif %}{% if p.codeurl %}- Code: {{ p.codeurl }}
+{% endif %}{% if p.videourl %}- Video: {{ p.videourl }}
 {% endif %}{% if p.projecturl %}- Project: {{ p.projecturl }}
 {% endif %}{% if p.mirrorurl %}- Mirror (PDF): {{ p.mirrorurl | prepend: u }}
 {% endif %}{% if p.pitch %}- TL;DR: {{ p.pitch }}

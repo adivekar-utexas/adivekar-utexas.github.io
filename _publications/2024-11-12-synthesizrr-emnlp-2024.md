@@ -9,6 +9,7 @@ date: 2024-11-12
 venue: 'Conference on Empirical Methods in Natural Language Processing (EMNLP 2024), Main Conference'
 venue_short: 'EMNLP 2024 (Main)'
 paperurl: 'https://arxiv.org/abs/2405.10040'
+videourl: 'https://underline.io/lecture/108058-synthesizrr-generating-diverse-datasets-with-retrieval-augmentation'
 mirrorurl: '/files/SynthesizRR-EMNLP-2024-Main.pdf'
 codeurl: 'https://github.com/amazon-science/synthesizrr'
 acceptancerate: '20.8%'
