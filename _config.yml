@@ -215,7 +215,9 @@ defaults:
       comments: false
       share: false
       related: false
-      permalink: /writing/:title/
+      # No `permalink` here. Posts live at the site root (/<slug>/), which is what
+      # Google has indexed; setting /writing/:title/ here moves every post and
+      # 404s the indexed URLs. The /writing/ page is the index, not a prefix.
   # _pages
   - scope:
       path: ""
@@ -233,13 +235,22 @@ defaults:
       share: false
       comments: false
 
-  # Files served but not offered for indexing (mirrors, decks, CV)
+  # Files served but not offered for indexing (mirrors, decks, CV).
+  # NB: do not add `type: static_files` here. Jekyll's StaticFile#type is nil for
+  # files outside a collection, so a `static_files` scope matches nothing and the
+  # exclusion silently stops working. A path-only scope is what works.
   - scope:
       path: "files"
-      type: static_files
     values:
       sitemap: false
       lastmod: false
+  # The Google verification file must serve, but it must not be offered as a
+  # page: it is a one-line token, so Google reports it as a Soft 404. Path-only
+  # scope, for the same reason as the `files` entry above.
+  - scope:
+      path: "googlecb8e35f4beaffb7a.html"
+    values:
+      sitemap: false
   # _talks
   - scope:
       path: ""
@@ -319,11 +330,7 @@ compress_html:
 
 
 # Search Console: serve the PDFs as user downloads, not as indexable URLs.
-# This block is scoped to static files under files/ and sets sitemap: false
-# for each PDF, so jekyll-sitemap does not offer them to crawlers. The files
-# themselves stay in the repository and keep serving normally.
-defaults:
-  - scope:
-      path: "files"
-    values:
-      sitemap: false
+# This is handled by the `path: "files"` entry inside the single `defaults:` block
+# above. Do not add a second `defaults:` key: YAML keeps only the last one, which
+# silently discards every entry in the first block (posts permalink, talks, the
+# sitemap exclusions).

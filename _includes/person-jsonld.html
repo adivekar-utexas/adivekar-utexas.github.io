@@ -70,8 +70,7 @@
       {% else %}"location": { "@type": "Place", "name": {{ t.venue | jsonify }} },
       {% endif %}"description": {{ t.excerpt | default: t.title | strip_html | strip_newlines | jsonify }},
       "performer": { "@id": "{{ site.url }}/#person" }{% if t.eventurl %},
-      "sameAs": {{ t.eventurl | jsonify }}{% endif %}{% if t.videourl %},
-      "recordedIn": { "@type": "VideoObject", "name": {{ t.title | jsonify }}, "contentUrl": {{ t.videourl | jsonify }}, "uploadDate": "{{ t.date | date: "%Y-%m-%dT%H:%M:%S%z" }}", "description": {{ t.excerpt | default: t.title | strip_html | strip_newlines | jsonify }}{% if t.youtube_id %}, "thumbnailUrl": "https://i.ytimg.com/vi/{{ t.youtube_id }}/hqdefault.jpg"{% elsif t.teaserurl %}, "thumbnailUrl": "{{ site.url }}/images/{{ t.teaserurl }}"{% endif %} }{% endif %}
+      "sameAs": {{ t.eventurl | jsonify }}{% endif %}
     }{% endfor %}{% for o in site.data.oss %},
     {
       "@type": "SoftwareSourceCode",

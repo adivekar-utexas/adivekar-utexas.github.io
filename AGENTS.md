@@ -301,7 +301,7 @@ Run these in order. All must pass.
 
 A `files/*.pdf` mirror is the paper's own camera-ready copy, not a duplicate of the card. It is linked from the card and from News, and it is **deliberately absent from `sitemap.xml`**: offering it as an indexable URL tells crawlers to compete the mirror against the original publisher copy, which is exactly what Search Console reports as "Duplicate without user-selected canonical". The files themselves stay in `files/` and keep serving normally; only the sitemap entry is suppressed.
 
-`_config.yml` does this with a `defaults` block scoped to `path: "files"`, `type: static_files`, with `sitemap: false`. Scoping the rule to `files` rather than to a glob is required: `jekyll-sitemap` honours `sitemap: false` only when the scope matches the full relative path, so `"files/**/*.pdf"` leaves the PDF entries in place. Set it on the directory, and the Google verification HTML stays out of the sitemap too.
+`_config.yml` does this with a `defaults` entry scoped to `path: "files"` with `sitemap: false`. Scope it by the directory path and nothing else. Do not add `type: static_files`: Jekyll's `StaticFile#type` returns `nil` for files outside a collection, so that scope matches no file and the exclusion silently stops working. There must also be exactly one `defaults:` key in the file; a second one silently discards the first block.
 
 A posts' `canonical_url` is also a deliberate choice, not a leftover: the original (Gist, Medium) is the canonical, the site page is the readable copy.
 
@@ -312,7 +312,7 @@ Emitted by `_includes/person-jsonld.html` on every page, from the same data file
 |---|---|---|
 | `Person` | `_data/profile.yml` + `_config.yml` `social.links` | `sameAs` is the identity graph: ORCID, DBLP, Google Scholar, Semantic Scholar, OpenReview, LinkedIn, GitHub, X, HuggingFace. Add any new profile here only, and it propagates to every page |
 | `ScholarlyArticle` | every `_publications/` file with `external: true` and a `paperurl` | Includes the abstract |
-| `Event` | every file in `_talks/` | `location` drives online vs offline attendance; `videourl` becomes a `VideoObject` |
+| `Event` | every file in `_talks/` | `location` drives online vs offline attendance. A `videourl` does **not** emit a `VideoObject`: Google rejects video markup on pages that are not a watch page ("Video isn't on a watch page"), and every page here carries this graph. The card links out instead |
 | `SoftwareSourceCode` | every entry in `_data/oss.yml` | `codeRepository` is the first link |
 | `BreadcrumbList` | `_includes/breadcrumb-jsonld.html` | Inner pages only; homepage gets none |
 | `WebSite`, `ProfilePage` | `_config.yml` | |
@@ -354,6 +354,8 @@ Emitted by `_includes/person-jsonld.html` on every page, from the same data file
 | A card's open animation is jerky, or the card jumps at the end | Its figure is a lazy image inside a hidden block, so it starts loading only on click and arrives mid-animation | `home.js` preloads every expanded figure once the page is idle and waits up to 400ms for one still loading. Keep `loading="lazy"` off the peacock and keep figures inside `.prow__more` |
 | The closing animation slides the text from above | The body transform animates both axes | `home.js` animates `translateX` only. With the thumbnail hidden the body moves sideways by exactly the thumbnail width, and its top does not change |
 | An Olympiad card opens to the same height, with no figure | The card has no `more_image` | Every expandable Olympiad card needs `more_image` |
+| PDFs and the Google verification file reappear in `sitemap.xml` | A second `defaults:` key in `_config.yml` (YAML keeps only the last one, silently discarding the first block, including the posts permalink and talks layout), or `type: static_files` in a scope. `StaticFile#type` is `nil` outside a collection, so that scope matches nothing | Exactly one `defaults:` key; scope static files by `path:` only |
+| Posts move from `/<slug>/` to `/writing/<slug>/` and old URLs 404 | A posts `permalink` in the defaults block | Posts live at the site root. `/writing/` is the index page, not a URL prefix |
 | Olympiad card text runs under its buttons | The side column is not constrained by the card grid | Keep `.prow__side` in the third grid column and the body in its own `minmax(0, 1fr)` column |
 
 ---
