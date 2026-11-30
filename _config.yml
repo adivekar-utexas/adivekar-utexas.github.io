@@ -50,7 +50,7 @@ atom_feed:
   path                   : # blank (default) uses feed.xml
 
 # SEO Related
-google_site_verification :
+google_site_verification : googlecb8e35f4beaffb7a
 bing_site_verification   :
 alexa_site_verification  :
 yandex_site_verification :
@@ -232,7 +232,14 @@ defaults:
       author_profile: false
       share: false
       comments: false
+
+  # Files served but not offered for indexing (mirrors, decks, CV)
+  - scope:
+      path: "files"
+      type: static_files
+    values:
       sitemap: false
+      lastmod: false
   # _talks
   - scope:
       path: ""
@@ -307,3 +314,16 @@ compress_html:
   clippings: all
   ignore:
     envs: development
+
+
+
+
+# Search Console: serve the PDFs as user downloads, not as indexable URLs.
+# This block is scoped to static files under files/ and sets sitemap: false
+# for each PDF, so jekyll-sitemap does not offer them to crawlers. The files
+# themselves stay in the repository and keep serving normally.
+defaults:
+  - scope:
+      path: "files"
+    values:
+      sitemap: false

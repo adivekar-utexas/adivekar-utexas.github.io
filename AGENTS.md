@@ -22,15 +22,22 @@ These are the owner's standing instructions, recorded so a future agent does not
 
 1.  Every fact that appears in more than one section must agree across all of them. Sections may carry different amounts of detail, but never conflicting detail. This covers wording, titles, roles, dates and numbers; when one changes, check the others.
 2.  A removal means removal from everywhere it appears: prose inside cards, sub-lines, structured data, `llms.txt` and meta tags, not only the place it was first mentioned. If removing it would leave a section looking wrong, ask the owner which single place should keep it. When it is genuinely ambiguous, ask rather than guess.
+    - **Mirrors and syndicated copies are the exception, not the rule.** A `files/*.pdf` mirror is the paper's own canonical copy, not a duplicate of the card: it carries a title sub-script link and is deliberately absent from the sitemap. Never delete a mirror to fix a duplicate report; see "Mirrors and indexing" in §6.
+    - **Posts first published elsewhere keep their `canonical_url`.** A post with a `canonical_url` points to its original location (Gist, Medium) so Google does not treat the article as a duplicate. Do not remove it.
 3.  Never stop mid-task. Once an instruction is given, run through the edit, the build, the checks and the commit without waiting to be prompted again. Do not narrate the plan in place of the action; the confirmation comes after the work, not before it.
 4.  Verify by rendering. Claims about a page, a link, a colour or a measurement come from the live page, never from reading the source file.
 5.  Do not edit a file that contains a different task than the one you were asked to do. If you discover a problem while reading, finish the original instruction first and raise the new problem afterwards.
 
+6.  Before you add a title, name, or figure to one section, check that the same styling is already in use on the sibling cards.
+7.  When you need to compare two sections, read both source files in full before editing. The user is right when the rendered page says otherwise.
+8.  When a mirror or a copy is involved, keep one accessible copy per content, and never offer both the mirror and the publisher copy as competing indexable URLs.
 ## 1. If you change X, also update Y
 
 ### A publication (`_publications/YYYY-MM-DD-slug.md`)
 
 **Automatic** (nothing to do): homepage card, `llms.txt` Publications block, `ScholarlyArticle` JSON-LD, the `/publication/<permalink>/` stub, `sitemap` exclusion.
+
+**A paper that has a hosted copy also fields a mirror.** `_publications/<file>.md` carries `mirrorurl: "/files/<Venue-YY-Short-NAME>.pdf"` (e.g. `SynthesizRR-EMNLP-2024-Main.pdf`, `TrojanShot-CIKM-2026-Main.pdf`), the file lives in `files/`, and the card renders it as a `(*mirror*)` sub-script link on the title. The same file is linked from News via `mirror_url`. The mirror is deliberately **not** in `sitemap.xml`; see "Mirrors and indexing" in §6. If a paper has no hosted copy, leave both fields out.
 
 **Manual, and easy to forget:**
 
@@ -71,6 +78,8 @@ Automatic: Speaking stage and card strip, `llms.txt` Speaking.
 ### A blog post (`_posts/YYYY-MM-DD-slug.md`)
 
 Automatic: Writing list, post page, `llms.txt` Writing, `feed.xml`, `sitemap.xml`.
+
+**A post first published elsewhere keeps its `canonical_url` in front matter.** `_includes/seo.html` emits that value as the page's canonical, so Google does not treat the article as a duplicate of the original (Gist, Medium). Do not remove it, and do not duplicate the value into the `post-origin` line by hand; the line is the visible attribution, the front matter is the machine signal.
 
 Manual: nothing, unless the post should be hidden (`hidden: true`).
 
@@ -286,6 +295,15 @@ Run these in order. All must pass.
 ---
 
 ## 6. Structured data
+
+### Mirrors and indexing
+
+A `files/*.pdf` mirror is the paper's own camera-ready copy, not a duplicate of the card. It is linked from the card and from News, and it is **deliberately absent from `sitemap.xml`**: offering it as an indexable URL tells crawlers to compete the mirror against the original publisher copy, which is exactly what Search Console reports as "Duplicate without user-selected canonical". The files themselves stay in `files/` and keep serving normally; only the sitemap entry is suppressed.
+
+`_config.yml` does this with a `defaults` block scoped to `path: "files"`, `type: static_files`, with `sitemap: false`. Scoping the rule to `files` rather than to a glob is required: `jekyll-sitemap` honours `sitemap: false` only when the scope matches the full relative path, so `"files/**/*.pdf"` leaves the PDF entries in place. Set it on the directory, and the Google verification HTML stays out of the sitemap too.
+
+A posts' `canonical_url` is also a deliberate choice, not a leftover: the original (Gist, Medium) is the canonical, the site page is the readable copy.
+
 
 Emitted by `_includes/person-jsonld.html` on every page, from the same data files as the page.
 
