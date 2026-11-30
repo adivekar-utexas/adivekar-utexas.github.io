@@ -29,6 +29,9 @@ These are the owner's standing instructions, recorded so a future agent does not
 6.  Before you add a title, name, or figure to one section, check that the same styling is already in use on the sibling cards.
 7.  When you need to compare two sections, read both source files in full before editing. The user is right when the rendered page says otherwise.
 8.  When a mirror or a copy is involved, keep one accessible copy per content, and never offer both the mirror and the publisher copy as competing indexable URLs.
+9.  Mirror PDFs and posts with a `canonical_url` are deliberate: the hosted copy and the original location are both by design. Never delete a mirror, never remove a mirror link and never strip a `canonical_url` to satisfy a duplicate-content report.
+10.  Do not announce that something is live until you have fetched that URL from the public site and checked what you claimed is there. Report the URL and the measured value, not the intention.
+
 ## 1. If you change X, also update Y
 
 ### A publication (`_publications/YYYY-MM-DD-slug.md`)
