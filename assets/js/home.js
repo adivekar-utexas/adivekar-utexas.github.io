@@ -48,11 +48,18 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && card.animate) {
       var after = body.getBoundingClientRect();
       var cardAfter = card.getBoundingClientRect();
-      /* One duration for every viewport. It used to feel slower on a phone only
-         because the expanded figure still had to fetch and decode; that is now
-         handled by the intent warm-up, so the timing itself is identical.
-         420ms is 30% faster than the previous 600ms. */
-      var options = { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1)' };
+      /* One gesture, one clock. Open feels snappier than close only because it
+         carries a 400ms intent wait for the figure on first load, while close
+         carries an uncovered fade-out: the abstract fades from the first frame
+         of the close while the card is still tall, so the bottom half of the
+         shrink looks empty. Closing therefore pairs a shorter height animation
+         with the same easing so both directions start fast and land together,
+         and the content fade-out runs over the first 60% of the close instead
+         of the whole close. */
+      var close = !open;
+      var ease = close ? 'cubic-bezier(.55, 0, .35, 1)' : 'cubic-bezier(.2, .7, .2, 1)';
+      var options = { duration: close ? 180 : 260, easing: ease };
+      var fadeOptions = { duration: Math.round(options.duration * 0.6), easing: ease };
       var resize = card.animate([{ height: height + 'px' }, { height: cardAfter.height + 'px' }], options);
       card.classList.add('is-animating');
       resize.onfinish = resize.oncancel = function () { card.classList.remove('is-animating'); };
@@ -69,6 +76,7 @@
         );
       }
       if (open) more.animate([{ opacity: 0 }, { opacity: 1 }], options);
+      else more.animate([{ opacity: 1 }, { opacity: 0 }], fadeOptions);
     }
   }
   document.querySelectorAll('.prow--expandable').forEach(function (card) {
